@@ -1,0 +1,204 @@
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PERT Chart Visualizer</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background-color: #3498db;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .output {
+            margin-top: 30px;
+        }
+
+        .output img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .summary {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .summary strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PERT Chart Visualizer</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if image %}
+        <div class="output">
+            <h3>PERT Network</h3>
+            <img src="{{ image }}" alt="PERT Chart">
+            <div class="summary">
+                <p><strong>Critical Path:</strong> {{ critical }}</p>
+                <p><strong>Total Duration:</strong> {{ duration }} months</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PERT Network Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      text-align: center;
+      background-color: #f2f2f2;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    .upload-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="file"] {
+      margin: 10px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    img {
+      margin-top: 30px;
+      max-width: 80%;
+    }
+
+    .info {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    .info strong {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PERT Network Analyzer</h1>
+
+  <div class="upload-box">
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv" required>
+      <button type="submit">Analyze</button>
+    </form>
+  </div>
+
+  {% if image %}
+    <h2>PERT Network</h2>
+    <img src="{{ image }}" alt="PERT Chart">
+    <div class="info">
+      <p><strong>Critical Path:</strong> {{ critical }}</p>
+      <p><strong>Total Duration:</strong> {{ duration }} months</p>
+    </div>
+  {% endif %}
+  <!-- Only show after PERT results are available -->
+{% if image %}
+  <h3>Critical Path:</h3>
+  <p style="color:red;"><b>{{ critical }}</b> ({{ duration }} months)</p>
+  
+
+
+  <h3>Normal Paths:</h3>
+  <ul>
+    {% for path in normal_paths %}
+      <li style="color:green;">{{ path }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+
+
+  <script>
+    // Show file name after selection
+    document.querySelector('input[type=file]').addEventListener('change', function(e) {
+      if (this.files.length > 0) {
+        alert("Selected File: " + this.files[0].name);
+      }
+    });
+  </script>
+</body>
+</html>
+
